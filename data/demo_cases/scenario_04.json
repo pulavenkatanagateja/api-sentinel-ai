@@ -1,0 +1,21 @@
+{
+  "id": "scenario_04",
+  "name": "Scenario 4: HTTP 504 Timeout (Downstream Dependency Latency Spike)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Payment authorization times out after 5012 ms while downstream payment-gateway-core latency spikes.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T09:20:05Z\",\n  \"method\": \"POST\",\n  \"endpoint\": \"/api/v1/payments/authorize\",\n  \"request_id\": \"req-504-77e2\",\n  \"correlation_id\": \"corr-pay-8840\",\n  \"trace_id\": \"trace-pay-55412\",\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"X-Request-ID\": \"req-504-77e2\"\n  },\n  \"body\": {\n    \"order_id\": \"ORD-9044\",\n    \"amount_cents\": 14900,\n    \"currency\": \"USD\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T09:20:10.012Z\",\n  \"status_code\": 504,\n  \"latency_ms\": 5012,\n  \"request_id\": \"req-504-77e2\",\n  \"body\": {\n    \"error_code\": \"GATEWAY_TIMEOUT\",\n    \"message\": \"Upstream payment-gateway-core read timeout after 5000ms.\"\n  }\n}",
+  "error_message": "HTTP 504 Gateway Timeout on POST /api/v1/payments/authorize: Deadline exceeded waiting for payment-gateway-core (latency_ms=5012).",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_latency_ms,dependency_status,cpu_pct,memory_pct\n2026-12-08T09:10:00Z,/api/v1/payments/authorize,240,420,580,95,0.4,210,healthy,30,48\n2026-12-08T09:15:00Z,/api/v1/payments/authorize,1850,3900,4850,102,8.5,3750,degraded,34,50\n2026-12-08T09:20:00Z,/api/v1/payments/authorize,3420,5120,5450,110,28.4,5080,degraded,36,51\n2026-12-08T09:25:00Z,/api/v1/payments/authorize,310,510,720,98,1.1,260,healthy,31,49",
+  "api_docs": "# POST /api/v1/payments/authorize\nAuthorizes a payment transaction via downstream `payment-gateway-core`.\n## Timeout Limits\nGateway enforces a hard 5000 ms upstream read timeout. Requests exceeding 5000 ms return HTTP 504 Gateway Timeout.\n## Troubleshooting\nCompare request latency and dependency_latency_ms against the 5000 ms timeout limit.",
+  "expected_failure_category": "Timeout",
+  "expected_probable_cause": "Downstream dependency latency spike caused gateway timeout at 5000 ms limit",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-MET-001", "EVD-DOC-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["Per-hop distributed trace spans inside payment-gateway-core"],
+  "safe_verification_steps": [
+    "Inspect distributed trace spans (read-only) for trace-pay-55412.",
+    "Compare observed 5012 ms latency and dependency P95 against the 5000 ms gateway timeout threshold."
+  ]
+}

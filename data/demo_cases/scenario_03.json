@@ -1,0 +1,21 @@
+{
+  "id": "scenario_03",
+  "name": "Scenario 3: HTTP 401 Unauthorized (Expired Auth Token)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Account profile lookup fails with HTTP 401 due to an expired Bearer JWT.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T09:05:44Z\",\n  \"method\": \"GET\",\n  \"endpoint\": \"/api/v1/accounts/profile\",\n  \"request_id\": \"req-401-19b8\",\n  \"correlation_id\": \"corr-auth-5521\",\n  \"headers\": {\n    \"Accept\": \"application/json\",\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfOTk5IiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDA5MDB9.synthetic_sig_placeholder_12345\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T09:05:44.018Z\",\n  \"status_code\": 401,\n  \"latency_ms\": 18,\n  \"request_id\": \"req-401-19b8\",\n  \"headers\": {\n    \"WWW-Authenticate\": \"Bearer error=\\\"invalid_token\\\", error_description=\\\"The access token expired\\\"\"\n  },\n  \"body\": {\n    \"error_code\": \"AUTH_TOKEN_EXPIRED\",\n    \"message\": \"JWT expired at 2026-12-08T08:50:00Z.\"\n  }\n}",
+  "error_message": "HTTP 401 Unauthorized on GET /api/v1/accounts/profile: Authentication failed because JWT token expired.",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_status,cpu_pct,memory_pct\n2026-12-08T09:00:00Z,/api/v1/accounts/profile,19,32,45,210,1.2,healthy,18,38\n2026-12-08T09:05:00Z,/api/v1/accounts/profile,18,30,42,205,2.4,healthy,19,38\n2026-12-08T09:10:00Z,/api/v1/accounts/profile,19,31,44,215,1.1,healthy,18,38",
+  "api_docs": "# Authentication Requirements\nAll protected endpoints including GET /api/v1/accounts/profile require an `Authorization: Bearer <JWT>` header.\nAccess tokens expire after 900 seconds (15 minutes).\n## Error Definitions\n- 401 Unauthorized (AUTH_TOKEN_EXPIRED): Returned when the supplied JWT `exp` claim is earlier than the current server UTC time.",
+  "expected_failure_category": "Authentication failure",
+  "expected_probable_cause": "Expired authentication token (JWT / Bearer)",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-DOC-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["Client token refresh workflow logs"],
+  "safe_verification_steps": [
+    "Inspect token exp/iat/iss claims locally with a read-only decoder without logging raw credentials.",
+    "Check API gateway authentication audit logs (read-only) for req-401-19b8."
+  ]
+}

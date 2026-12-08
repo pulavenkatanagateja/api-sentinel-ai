@@ -1,0 +1,21 @@
+{
+  "id": "scenario_07",
+  "name": "Scenario 7: HTTP 503 Service Unavailable (Unhealthy Upstream Dependency)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Shipping quote endpoint returns HTTP 503 because upstream carrier-rates-svc is unhealthy.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T10:15:30Z\",\n  \"method\": \"POST\",\n  \"endpoint\": \"/api/v1/shipping/quote\",\n  \"request_id\": \"req-503-92a1\",\n  \"correlation_id\": \"corr-shp-4410\",\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"X-Request-ID\": \"req-503-92a1\"\n  },\n  \"body\": {\n    \"postal_code\": \"10001\",\n    \"weight_kg\": 4.2\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T10:15:30.088Z\",\n  \"status_code\": 503,\n  \"latency_ms\": 88,\n  \"request_id\": \"req-503-92a1\",\n  \"headers\": {\n    \"Retry-After\": \"30\"\n  },\n  \"body\": {\n    \"error_code\": \"UPSTREAM_UNAVAILABLE\",\n    \"message\": \"Upstream dependency carrier-rates-svc circuit breaker is OPEN (ECONNREFUSED).\"\n  }\n}",
+  "error_message": "HTTP 503 Service Unavailable on POST /api/v1/shipping/quote: Upstream dependency carrier-rates-svc unhealthy; circuit breaker OPEN.",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_latency_ms,dependency_status,cpu_pct,memory_pct\n2026-12-08T10:05:00Z,/api/v1/shipping/quote,95,180,240,70,0.5,75,healthy,28,44\n2026-12-08T10:10:00Z,/api/v1/shipping/quote,110,220,310,68,42.0,0,unhealthy,27,44\n2026-12-08T10:15:00Z,/api/v1/shipping/quote,88,160,210,65,96.5,0,unhealthy,26,44\n2026-12-08T10:20:00Z,/api/v1/shipping/quote,102,195,260,72,2.1,82,healthy,28,44",
+  "api_docs": "# POST /api/v1/shipping/quote\nComputes carrier shipping quotes using downstream `carrier-rates-svc`.\n## Error Definitions\n- 503 Service Unavailable (UPSTREAM_UNAVAILABLE): Returned when `carrier-rates-svc` fails health checks or circuit breaker trips OPEN.",
+  "expected_failure_category": "Dependency failure",
+  "expected_probable_cause": "Upstream dependency outage or open circuit breaker (carrier-rates-svc)",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-MET-001", "EVD-DOC-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["Internal error logs from carrier-rates-svc"],
+  "safe_verification_steps": [
+    "Check read-only health-check endpoints and circuit-breaker metrics for carrier-rates-svc.",
+    "Review outbound RPC error logs (read-only) for req-503-92a1."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "scenario_09",
+  "name": "Scenario 9: Contradictory Evidence (504 Symptom vs. Healthy Metrics)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "A single request failed with HTTP 504 timeout, but correlated endpoint metrics show normal low latency and healthy dependencies.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T11:05:14Z\",\n  \"method\": \"POST\",\n  \"endpoint\": \"/api/v1/checkout/submit\",\n  \"request_id\": \"req-504-contra1\",\n  \"correlation_id\": \"corr-chk-3310\",\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"X-Request-ID\": \"req-504-contra1\"\n  },\n  \"body\": {\n    \"cart_id\": \"CRT-771\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T11:05:19.200Z\",\n  \"status_code\": 504,\n  \"latency_ms\": 5200,\n  \"request_id\": \"req-504-contra1\",\n  \"body\": {\n    \"error_code\": \"GATEWAY_TIMEOUT\",\n    \"message\": \"Request timed out after 5200ms.\"\n  }\n}",
+  "error_message": "HTTP 504 Gateway Timeout on POST /api/v1/checkout/submit (latency_ms=5200). Initial triage suspected service-wide overload.",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_latency_ms,dependency_status,cpu_pct,memory_pct\n2026-12-08T10:55:00Z,/api/v1/checkout/submit,58,105,140,150,0.2,40,healthy,22,40\n2026-12-08T11:00:00Z,/api/v1/checkout/submit,62,110,145,148,0.1,42,healthy,23,40\n2026-12-08T11:05:00Z,/api/v1/checkout/submit,60,108,142,152,0.3,41,healthy,22,40\n2026-12-08T11:10:00Z,/api/v1/checkout/submit,59,106,138,149,0.1,40,healthy,22,40",
+  "api_docs": "# POST /api/v1/checkout/submit\nFinalizes shopping cart checkout.\n## Timeout Limits\nDefault gateway timeout is 5000 ms. Normal P95 latency is <150 ms.",
+  "expected_failure_category": "Timeout",
+  "expected_probable_cause": "Isolated request timeout or client-side/network timeout (contradicted systemic overload)",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001"],
+  "expected_contradictory_evidence": ["EVD-MET-001"],
+  "missing_information": ["Per-hop distributed trace spans and client-side timeout configuration"],
+  "safe_verification_steps": [
+    "Reconcile contradictory telemetry by verifying log timestamps, routing aliases, and environment tags (read-only).",
+    "Inspect distributed trace spans for req-504-contra1."
+  ]
+}

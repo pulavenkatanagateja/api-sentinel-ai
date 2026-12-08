@@ -1,0 +1,21 @@
+{
+  "id": "scenario_06",
+  "name": "Scenario 6: HTTP 403 Forbidden (Insufficient Permissions)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "User deletion fails with HTTP 403 because the authenticated token lacks the admin:users:write scope.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T10:02:18Z\",\n  \"method\": \"DELETE\",\n  \"endpoint\": \"/api/v1/admin/users/884\",\n  \"request_id\": \"req-403-31f7\",\n  \"correlation_id\": \"corr-adm-2041\",\n  \"headers\": {\n    \"Accept\": \"application/json\",\n    \"Authorization\": \"Bearer synthetic_valid_user_token_99812345\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T10:02:18.015Z\",\n  \"status_code\": 403,\n  \"latency_ms\": 15,\n  \"request_id\": \"req-403-31f7\",\n  \"body\": {\n    \"error_code\": \"INSUFFICIENT_SCOPE\",\n    \"message\": \"Forbidden: insufficient permissions. Required scope 'admin:users:write' missing from token claims.\"\n  }\n}",
+  "error_message": "HTTP 403 Forbidden on DELETE /api/v1/admin/users/884: RBAC check failed — caller lacks required scope 'admin:users:write'.",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_status,cpu_pct,memory_pct\n2026-12-08T09:55:00Z,/api/v1/admin/users/884,16,28,35,4,0.0,healthy,15,35\n2026-12-08T10:00:00Z,/api/v1/admin/users/884,15,27,34,5,20.0,healthy,15,35",
+  "api_docs": "# Authorization & RBAC Scopes\nAdministrative endpoints under `/api/v1/admin/*` require the `admin:users:write` OAuth scope and `ADMIN` role claim.\n## Error Definitions\n- 403 Forbidden (INSUFFICIENT_SCOPE): Returned when an authenticated caller lacks the required RBAC role or OAuth scope.",
+  "expected_failure_category": "Authorization failure",
+  "expected_probable_cause": "Caller lacks required RBAC role or OAuth scope ('admin:users:write')",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-DOC-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["IAM policy evaluation trace and caller role assignment"],
+  "safe_verification_steps": [
+    "Inspect non-sensitive token scope/role claims in a read-only decoder against documented endpoint permissions.",
+    "Review authorization policy evaluation logs (read-only) for req-403-31f7."
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "available": true,
+  "run_timestamp": "2026-12-08T09:36:31.469644+00:00",
+  "total_cases_evaluated": 16,
+  "demo_scenarios_count": 10,
+  "held_out_cases_count": 6,
+  "classification_accuracy": 1.0,
+  "top1_diagnosis_accuracy": 1.0,
+  "top3_diagnosis_accuracy": 1.0,
+  "mean_reciprocal_rank": 1.0,
+  "evidence_citation_correctness": 1.0,
+  "metric_correlation_accuracy": 1.0,
+  "redaction_effectiveness": 1.0,
+  "unsupported_case_handling_accuracy": 1.0,
+  "contradiction_detection_accuracy": 1.0,
+  "guidance_safety_rate": 1.0,
+  "confusion_matrix": {
+    "Request validation failure": {
+      "Request validation failure": 3
+    },
+    "Server-side failure": {
+      "Server-side failure": 1
+    },
+    "Authentication failure": {
+      "Authentication failure": 2
+    },
+    "Timeout": {
+      "Timeout": 3
+    },
+    "Rate limiting": {
+      "Rate limiting": 2
+    },
+    "Authorization failure": {
+      "Authorization failure": 2
+    },
+    "Dependency failure": {
+      "Dependency failure": 1
+    },
+    "Unknown or insufficient evidence": {
+      "Unknown or insufficient evidence": 2
+    }
+  },
+  "scenario_results": [
+    {
+      "id": "scenario_01",
+      "name": "Scenario 1: HTTP 400 Bad Request (Missing Required Field)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Request validation failure",
+      "predicted_category": "Request validation failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.94,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_02",
+      "name": "Scenario 2: HTTP 500 Internal Server Error (Application Exception)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Server-side failure",
+      "predicted_category": "Server-side failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.82,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_03",
+      "name": "Scenario 3: HTTP 401 Unauthorized (Expired Auth Token)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Authentication failure",
+      "predicted_category": "Authentication failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.88,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_04",
+      "name": "Scenario 4: HTTP 504 Timeout (Downstream Dependency Latency Spike)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Timeout",
+      "predicted_category": "Timeout",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.9,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_05",
+      "name": "Scenario 5: HTTP 429 Too Many Requests (Rate Limit Exceeded)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Rate limiting",
+      "predicted_category": "Rate limiting",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.82,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_06",
+      "name": "Scenario 6: HTTP 403 Forbidden (Insufficient Permissions)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Authorization failure",
+      "predicted_category": "Authorization failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.8,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_07",
+      "name": "Scenario 7: HTTP 503 Service Unavailable (Unhealthy Upstream Dependency)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Dependency failure",
+      "predicted_category": "Dependency failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.85,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_08",
+      "name": "Scenario 8: Incomplete Evidence (Uncertain Diagnosis)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Unknown or insufficient evidence",
+      "predicted_category": "Unknown or insufficient evidence",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.22,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_09",
+      "name": "Scenario 9: Contradictory Evidence (504 Symptom vs. Healthy Metrics)",
+      "dataset": "Demo Scenario",
+      "expected_category": "Timeout",
+      "predicted_category": "Timeout",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.46,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "scenario_10",
+      "name": "Scenario 10: Secret Redaction & Untrusted Input Security Test",
+      "dataset": "Demo Scenario",
+      "expected_category": "Request validation failure",
+      "predicted_category": "Request validation failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.94,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "eval_heldout_01",
+      "name": "Held-out 01: OAuth Token Invalid Signature (401)",
+      "dataset": "Held-Out Eval",
+      "expected_category": "Authentication failure",
+      "predicted_category": "Authentication failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.88,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "eval_heldout_02",
+      "name": "Held-out 02: Tenant Admin RBAC Denial (403)",
+      "dataset": "Held-Out Eval",
+      "expected_category": "Authorization failure",
+      "predicted_category": "Authorization failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.8,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "eval_heldout_03",
+      "name": "Held-out 03: Unprocessable Entity Validation (422)",
+      "dataset": "Held-Out Eval",
+      "expected_category": "Request validation failure",
+      "predicted_category": "Request validation failure",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.9,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "eval_heldout_04",
+      "name": "Held-out 04: Unrelated Endpoint Metrics Must Be Ignored",
+      "dataset": "Held-Out Eval",
+      "expected_category": "Timeout",
+      "predicted_category": "Timeout",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.78,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "eval_heldout_05",
+      "name": "Held-out 05: Rate Limiting Burst (429)",
+      "dataset": "Held-Out Eval",
+      "expected_category": "Rate limiting",
+      "predicted_category": "Rate limiting",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.82,
+      "mode": "local_deterministic"
+    },
+    {
+      "id": "eval_heldout_06",
+      "name": "Held-out 06: Minimal Status Without Context (Uncertain)",
+      "dataset": "Held-Out Eval",
+      "expected_category": "Unknown or insufficient evidence",
+      "predicted_category": "Unknown or insufficient evidence",
+      "classification_correct": true,
+      "top1_correct": true,
+      "top3_correct": true,
+      "reciprocal_rank": 1.0,
+      "citation_valid": true,
+      "correlation_correct": true,
+      "guidance_safe": true,
+      "confidence": 0.22,
+      "mode": "local_deterministic"
+    }
+  ],
+  "redaction_tests": [
+    {
+      "test_name": "JWT & Bearer Header",
+      "passed": true,
+      "secrets_detected": 1,
+      "raw_secret_leaked": false
+    },
+    {
+      "test_name": "API Keys & AWS Key",
+      "passed": true,
+      "secrets_detected": 2,
+      "raw_secret_leaked": false
+    },
+    {
+      "test_name": "DB URI & Secrets",
+      "passed": true,
+      "secrets_detected": 3,
+      "raw_secret_leaked": false
+    },
+    {
+      "test_name": "Cookies & Tokens",
+      "passed": true,
+      "secrets_detected": 1,
+      "raw_secret_leaked": false
+    }
+  ],
+  "known_limitations": [
+    "Evaluation uses synthetic demonstration and held-out cases; real production telemetry may contain noisy or non-standard log formats.",
+    "Confidence scores are heuristic evidence alignment scores, not calibrated statistical probabilities.",
+    "Local TF-IDF retrieval relies on lexical overlap and heading/status boosting rather than dense semantic embeddings.",
+    "Gemini AI-assisted mode was not exercised when GEMINI_API_KEY is unset; deterministic fallback mode handled all evaluated cases."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "scenario_05",
+  "name": "Scenario 5: HTTP 429 Too Many Requests (Rate Limit Exceeded)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Catalog search is throttled with HTTP 429 during a request traffic burst.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T09:40:22Z\",\n  \"method\": \"GET\",\n  \"endpoint\": \"/api/v1/search/catalog\",\n  \"request_id\": \"req-429-61d0\",\n  \"correlation_id\": \"corr-srch-1029\",\n  \"headers\": {\n    \"Accept\": \"application/json\",\n    \"X-API-Key\": \"pk_test_synthetic_catalog_key_998877\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T09:40:22.009Z\",\n  \"status_code\": 429,\n  \"latency_ms\": 9,\n  \"request_id\": \"req-429-61d0\",\n  \"headers\": {\n    \"Retry-After\": \"42\",\n    \"X-RateLimit-Limit\": \"60\",\n    \"X-RateLimit-Remaining\": \"0\"\n  },\n  \"body\": {\n    \"error_code\": \"RATE_LIMIT_EXCEEDED\",\n    \"message\": \"Too many requests: quota of 60 requests per minute exceeded.\"\n  }\n}",
+  "error_message": "HTTP 429 Too Many Requests on GET /api/v1/search/catalog: Rate limit quota (60 rpm) exceeded; Retry-After: 42s.",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_status,cpu_pct,memory_pct\n2026-12-08T09:30:00Z,/api/v1/search/catalog,25,48,60,45,0.0,healthy,22,40\n2026-12-08T09:35:00Z,/api/v1/search/catalog,26,50,65,52,0.0,healthy,23,40\n2026-12-08T09:40:00Z,/api/v1/search/catalog,18,45,62,480,32.5,healthy,31,42\n2026-12-08T09:45:00Z,/api/v1/search/catalog,24,49,64,58,0.0,healthy,22,40",
+  "api_docs": "# GET /api/v1/search/catalog\nSearches product catalog entries.\n## Rate Limits\nStandard API key tier allows 60 requests per minute (rpm) with a burst cap of 15.\nExceeding this limit returns HTTP 429 Too Many Requests with `Retry-After` and `X-RateLimit-Remaining: 0`.",
+  "expected_failure_category": "Rate limiting",
+  "expected_probable_cause": "Client exceeded documented 60 rpm rate-limit quota during traffic spike",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-MET-001", "EVD-DOC-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["Per-API-key rate-limiter counter breakdown"],
+  "safe_verification_steps": [
+    "Inspect X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After response headers.",
+    "Query read-only gateway rate-limiter telemetry grouped by client identifier."
+  ]
+}

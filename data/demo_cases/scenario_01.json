@@ -1,0 +1,21 @@
+{
+  "id": "scenario_01",
+  "name": "Scenario 1: HTTP 400 Bad Request (Missing Required Field)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Order creation fails with HTTP 400 because required payload field 'customer_id' is missing.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T08:15:10Z\",\n  \"method\": \"POST\",\n  \"endpoint\": \"/api/v1/orders\",\n  \"request_id\": \"req-400-91a2\",\n  \"correlation_id\": \"corr-ord-7712\",\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"X-Request-ID\": \"req-400-91a2\",\n    \"Authorization\": \"Bearer synthetic_demo_token_abc123456789\"\n  },\n  \"body\": {\n    \"items\": [{\"sku\": \"SKU-101\", \"quantity\": 2}],\n    \"currency\": \"USD\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T08:15:10.042Z\",\n  \"status_code\": 400,\n  \"latency_ms\": 42,\n  \"request_id\": \"req-400-91a2\",\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"X-Correlation-ID\": \"corr-ord-7712\"\n  },\n  \"body\": {\n    \"error_code\": \"VALIDATION_ERROR\",\n    \"message\": \"Validation failed: missing required field 'customer_id'\"\n  }\n}",
+  "error_message": "HTTP 400 Bad Request on POST /api/v1/orders: Validation failed: missing required field 'customer_id' in JSON payload.",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_status,cpu_pct,memory_pct\n2026-12-08T08:05:00Z,/api/v1/orders,38,65,90,120,0.8,healthy,24,41\n2026-12-08T08:10:00Z,/api/v1/orders,40,70,95,125,1.6,healthy,25,41\n2026-12-08T08:15:00Z,/api/v1/orders,42,72,98,130,3.8,healthy,26,42\n2026-12-08T08:20:00Z,/api/v1/orders,39,68,91,118,0.9,healthy,24,41",
+  "api_docs": "# POST /api/v1/orders\nCreates a new customer order.\n## Required Headers\n- Content-Type: application/json\n- X-Request-ID\n- Authorization: Bearer <token>\n## Request Schema\n- customer_id (string, required): Unique UUID of the customer.\n- items (array, required): Non-empty list of SKU items.\n- currency (string, required): ISO-4217 currency code.\n## Error Definitions\n- 400 Bad Request (VALIDATION_ERROR): Returned when a required payload field such as customer_id is missing or fails type validation.",
+  "expected_failure_category": "Request validation failure",
+  "expected_probable_cause": "Missing required payload field 'customer_id' in POST /api/v1/orders request",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-DOC-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["Client SDK version or upstream caller payload builder logs"],
+  "safe_verification_steps": [
+    "Validate sanitized request payload structure against POST /api/v1/orders schema focusing on customer_id.",
+    "Inspect gateway schema validation logs (read-only) for req-400-91a2."
+  ]
+}

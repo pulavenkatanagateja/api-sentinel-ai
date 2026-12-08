@@ -1,0 +1,21 @@
+{
+  "id": "scenario_02",
+  "name": "Scenario 2: HTTP 500 Internal Server Error (Application Exception)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Invoice generation crashes with an unhandled KeyError in the billing handler.",
+  "request_log": "{\n  \"timestamp\": \"2026-12-08T08:30:12Z\",\n  \"method\": \"POST\",\n  \"endpoint\": \"/api/v1/invoices/generate\",\n  \"request_id\": \"req-500-44c1\",\n  \"correlation_id\": \"corr-inv-3091\",\n  \"trace_id\": \"trace-inv-99812\",\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"X-Request-ID\": \"req-500-44c1\"\n  },\n  \"body\": {\n    \"order_id\": \"ORD-8821\",\n    \"tax_region\": \"EU-DE\"\n  }\n}",
+  "response_log": "{\n  \"timestamp\": \"2026-12-08T08:30:12.215Z\",\n  \"status_code\": 500,\n  \"latency_ms\": 215,\n  \"request_id\": \"req-500-44c1\",\n  \"body\": {\n    \"error_code\": \"INTERNAL_SERVER_ERROR\",\n    \"message\": \"An unexpected server error occurred while generating the invoice.\"\n  }\n}",
+  "error_message": "2026-12-08T08:30:12.210Z ERROR [invoice-service] Unhandled exception for request_id=req-500-44c1: KeyError: 'billing_address' in generate_invoice_pdf() at handlers/invoice.py:142 (Traceback included).",
+  "metrics_data": "timestamp,endpoint,avg_latency_ms,p95_latency_ms,p99_latency_ms,request_count,error_rate_pct,dependency_status,cpu_pct,memory_pct\n2026-12-08T08:20:00Z,/api/v1/invoices/generate,180,290,340,60,0.5,healthy,35,52\n2026-12-08T08:25:00Z,/api/v1/invoices/generate,195,310,360,64,1.5,healthy,36,53\n2026-12-08T08:30:00Z,/api/v1/invoices/generate,215,350,410,72,14.8,healthy,39,55\n2026-12-08T08:35:00Z,/api/v1/invoices/generate,210,330,390,68,12.5,healthy,38,54",
+  "api_docs": "# POST /api/v1/invoices/generate\nGenerates billing invoice PDFs for completed orders.\n## Error Definitions\n- 500 Internal Server Error (INTERNAL_SERVER_ERROR): Unhandled server exception during invoice rendering.\n## Troubleshooting\nCheck application exception logs for missing order metadata or KeyError/NullPointer exceptions and verify recent release commits.",
+  "expected_failure_category": "Server-side failure",
+  "expected_probable_cause": "Unhandled server-side KeyError exception ('billing_address') in invoice generation handler",
+  "expected_supporting_evidence": ["EVD-REQ-001", "EVD-RESP-001", "EVD-ERR-001", "EVD-MET-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": ["Recent deployment SHA and full order record state for ORD-8821"],
+  "safe_verification_steps": [
+    "Inspect full application exception stack trace and deployment metadata (read-only) for req-500-44c1.",
+    "Review host CPU, memory, and container OOM events (read-only) during the 08:30 UTC error-rate surge."
+  ]
+}

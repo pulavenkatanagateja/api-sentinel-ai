@@ -1,0 +1,27 @@
+{
+  "id": "scenario_08",
+  "name": "Scenario 8: Incomplete Evidence (Uncertain Diagnosis)",
+  "is_synthetic": true,
+  "label": "SYNTHETIC DEMONSTRATION DATA",
+  "description": "Only a vague, incomplete error snippet is provided with no headers, metrics, or API documentation.",
+  "request_log": "",
+  "response_log": "",
+  "error_message": "Client reported: Request failed on /api/v1/reports/export around 10:30 UTC. Something went wrong.",
+  "metrics_data": "",
+  "api_docs": "",
+  "expected_failure_category": "Unknown or insufficient evidence",
+  "expected_probable_cause": "Insufficient or ambiguous evidence to determine root cause",
+  "expected_supporting_evidence": ["EVD-ERR-001"],
+  "expected_contradictory_evidence": [],
+  "missing_information": [
+    "Raw HTTP request log",
+    "Full HTTP response log (status code and headers)",
+    "Endpoint metrics",
+    "API documentation",
+    "Correlation / trace ID"
+  ],
+  "safe_verification_steps": [
+    "Inspect full structured gateway and application logs for correlation ID around 10:30 UTC.",
+    "Query read-only APM dashboard for /api/v1/reports/export."
+  ]
+}
